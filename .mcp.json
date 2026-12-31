@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "tuiboard": {
+      "type": "stdio",
+      "command": "bun",
+      "args": ["run", "${CLAUDE_PROJECT_DIR:-.}/src/mcp/bridge.ts"]
+    }
+  }
+}
