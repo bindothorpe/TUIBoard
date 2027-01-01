@@ -1,6 +1,25 @@
 # TUIBoard — a local Trello-style TUI built with OpenTUI
 
-A keyboard-first, mouse-friendly task board for the terminal.
+A keyboard-first, mouse-friendly task board for the terminal, with an embedded MCP server so Claude sessions can read and edit your board live.
+
+## Quick start
+
+```bash
+npm install -g tuiboard-tui      # or: bun install -g tuiboard-tui
+tuiboard mcp install             # one-time: connect every Claude session
+tuiboard                         # start the board
+```
+
+No global install:
+
+```bash
+npx -y tuiboard-tui                      # run the TUI
+npx -y tuiboard-tui mcp install          # register the npx-based MCP server
+```
+
+Requires [Bun](https://bun.sh/) 1.3.14+ on your `PATH`. The npm package is named `tuiboard-tui` (the unscoped `tuiboard` name was already taken) and installs the `tuiboard` command.
+
+## Features
 
 - Multiple boards with editable columns (default board seeds Todo / In progress / Testing / Done)
 - Tasks with **title, priority, checklist, and a Notion-like markdown description**
@@ -29,26 +48,49 @@ A keyboard-first, mouse-friendly task board for the terminal.
 
 Built with [OpenTUI](https://opentui.com), React 19, and Bun.
 
-## Requirements
+## Installation
 
-- [Bun](https://bun.sh/) 1.3.14 or later
-- A terminal with mouse reporting (most modern terminals)
-- Images use Kitty graphics, Sixel, or OpenTUI's Unicode block fallback automatically
+**Requirements:** [Bun](https://bun.sh/) 1.3.14 or later on your `PATH` (the `tuiboard` launcher runs with Bun), a terminal with mouse reporting, and optional image support via Kitty graphics, Sixel, or OpenTUI's Unicode block fallback.
 
-## Install
+### npm (recommended)
 
 ```bash
-npm install -g tuiboard-tui     # or: bun install -g tuiboard-tui
-tuiboard
+npm install -g tuiboard-tui
+tuiboard --version
 ```
 
-No global install needed:
+`npm` only installs the package; the launcher uses Bun at runtime. Update with `npm update -g tuiboard-tui` (or `npm install -g tuiboard-tui@latest`). If `tuiboard` is not found afterward, make sure your npm global bin directory (from `npm prefix -g`/bin) is on your `PATH`.
+
+### Bun
+
+```bash
+bun install -g tuiboard-tui
+tuiboard --version
+```
+
+### Run without installing
 
 ```bash
 npx -y tuiboard-tui
+# or
+bunx tuiboard-tui
 ```
 
-The npm package is named `tuiboard-tui` (the `tuiboard` package name was already taken) and installs the `tuiboard` command. Bun 1.3.14+ must be on your PATH — the launcher runs with Bun.
+### Connect Claude sessions (one-time)
+
+```bash
+tuiboard mcp install
+```
+
+Registers the MCP server at Claude Code **user scope** so every Claude Code session in every project can use it. Start `tuiboard` before using the tools. See [Agent access (MCP)](#agent-access-mcp) for other hosts and scopes.
+
+### Uninstall
+
+```bash
+npm uninstall -g tuiboard-tui
+# or: bun remove -g tuiboard-tui
+claude mcp remove tuiboard -s user   # optional: unregister the MCP server
+```
 
 ## Run from source
 
@@ -70,7 +112,7 @@ By default boards live in `~/.local/share/tuiboard` (or `$XDG_DATA_HOME/tuiboard
 Point it elsewhere with `TUIBOARD_DIR`:
 
 ```bash
-TUIBOARD_DIR=~/notes/tuiboard bun start
+TUIBOARD_DIR=~/notes/tuiboard tuiboard
 ```
 
 Data from the pre-rename `opentui-taskboard` directory is picked up automatically while no `tuiboard` directory exists, and `OPENTUI_TASKBOARD_DIR` is still accepted as a legacy alias for `TUIBOARD_DIR`.
@@ -234,10 +276,12 @@ The running TUI hosts an embedded [Model Context Protocol](https://modelcontextp
 
 ### Connect any Claude session (one-time setup)
 
-Install the CLI globally, then register the MCP server once for your user:
+Install the CLI globally (or use `npx`), then register the MCP server once for your user:
 
 ```bash
 tuiboard mcp install
+# or, without a global install:
+npx -y tuiboard-tui mcp install
 ```
 
 This runs `claude mcp add --scope user tuiboard -- tuiboard mcp-bridge` (or registers `npx -y tuiboard-tui mcp-bridge` if `tuiboard` is not on PATH), making the server available to **every Claude Code session in every project**. Re-running the command replaces the existing entry, so it is safe to repeat.
