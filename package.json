@@ -1,5 +1,5 @@
 {
-  "name": "tuiboard-tui",
+  "name": "@bindothorpe/tuiboard",
   "version": "0.1.0",
   "description": "TUIBoard — a local Trello-style task board TUI built with OpenTUI",
   "module": "src/index.tsx",

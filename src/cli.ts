@@ -13,12 +13,12 @@ function readPackageMeta(): PackageMeta {
     const raw = readFileSync(new URL("../package.json", import.meta.url), "utf8");
     const parsed = JSON.parse(raw) as Partial<PackageMeta>;
     return {
-      name: typeof parsed.name === "string" && parsed.name !== "" ? parsed.name : "tuiboard-tui",
+      name: typeof parsed.name === "string" && parsed.name !== "" ? parsed.name : "@bindothorpe/tuiboard",
       version: typeof parsed.version === "string" && parsed.version !== "" ? parsed.version : "0.0.0",
       bin: parsed.bin,
     };
   } catch {
-    return { name: "tuiboard-tui", version: "0.0.0" };
+    return { name: "@bindothorpe/tuiboard", version: "0.0.0" };
   }
 }
 

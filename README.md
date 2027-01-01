@@ -5,7 +5,7 @@ A keyboard-first, mouse-friendly task board for the terminal, with an embedded M
 ## Quick start
 
 ```bash
-npm install -g tuiboard-tui      # or: bun install -g tuiboard-tui
+npm install -g @bindothorpe/tuiboard      # or: bun install -g @bindothorpe/tuiboard
 tuiboard mcp install             # one-time: connect every Claude session
 tuiboard                         # start the board
 ```
@@ -13,11 +13,11 @@ tuiboard                         # start the board
 No global install:
 
 ```bash
-npx -y tuiboard-tui                      # run the TUI
-npx -y tuiboard-tui mcp install          # register the npx-based MCP server
+npx -y @bindothorpe/tuiboard                      # run the TUI
+npx -y @bindothorpe/tuiboard mcp install          # register the npx-based MCP server
 ```
 
-Requires [Bun](https://bun.sh/) 1.3.14+ on your `PATH`. The npm package is named `tuiboard-tui` (the unscoped `tuiboard` name was already taken) and installs the `tuiboard` command.
+Requires [Bun](https://bun.sh/) 1.3.14+ on your `PATH`. The npm package is `@bindothorpe/tuiboard` and installs the `tuiboard` command.
 
 ## Features
 
@@ -55,25 +55,25 @@ Built with [OpenTUI](https://opentui.com), React 19, and Bun.
 ### npm (recommended)
 
 ```bash
-npm install -g tuiboard-tui
+npm install -g @bindothorpe/tuiboard
 tuiboard --version
 ```
 
-`npm` only installs the package; the launcher uses Bun at runtime. Update with `npm update -g tuiboard-tui` (or `npm install -g tuiboard-tui@latest`). If `tuiboard` is not found afterward, make sure your npm global bin directory (from `npm prefix -g`/bin) is on your `PATH`.
+`npm` only installs the package; the launcher uses Bun at runtime. Update with `npm update -g @bindothorpe/tuiboard` (or `npm install -g @bindothorpe/tuiboard@latest`). If `tuiboard` is not found afterward, make sure your npm global bin directory (from `npm prefix -g`/bin) is on your `PATH`.
 
 ### Bun
 
 ```bash
-bun install -g tuiboard-tui
+bun install -g @bindothorpe/tuiboard
 tuiboard --version
 ```
 
 ### Run without installing
 
 ```bash
-npx -y tuiboard-tui
+npx -y @bindothorpe/tuiboard
 # or
-bunx tuiboard-tui
+bunx @bindothorpe/tuiboard
 ```
 
 ### Connect Claude sessions (one-time)
@@ -87,8 +87,8 @@ Registers the MCP server at Claude Code **user scope** so every Claude Code sess
 ### Uninstall
 
 ```bash
-npm uninstall -g tuiboard-tui
-# or: bun remove -g tuiboard-tui
+npm uninstall -g @bindothorpe/tuiboard
+# or: bun remove -g @bindothorpe/tuiboard
 claude mcp remove tuiboard -s user   # optional: unregister the MCP server
 ```
 
@@ -281,10 +281,10 @@ Install the CLI globally (or use `npx`), then register the MCP server once for y
 ```bash
 tuiboard mcp install
 # or, without a global install:
-npx -y tuiboard-tui mcp install
+npx -y @bindothorpe/tuiboard mcp install
 ```
 
-This runs `claude mcp add --scope user tuiboard -- tuiboard mcp-bridge` (or registers `npx -y tuiboard-tui mcp-bridge` if `tuiboard` is not on PATH), making the server available to **every Claude Code session in every project**. Re-running the command replaces the existing entry, so it is safe to repeat.
+This runs `claude mcp add --scope user tuiboard -- tuiboard mcp-bridge` (or registers `npx -y @bindothorpe/tuiboard mcp-bridge` if `tuiboard` is not on PATH), making the server available to **every Claude Code session in every project**. Re-running the command replaces the existing entry, so it is safe to repeat.
 
 Then use it from any directory:
 

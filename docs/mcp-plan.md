@@ -399,8 +399,8 @@ Implemented as planned, with these concrete details and additions:
 
 ## Distribution (post-plan update)
 
-- The project now publishes as the npm package **`tuiboard-tui`** (the unscoped `tuiboard` name was already taken) and installs the `tuiboard` command via `bin/tuiboard.js`.
+- The project publishes as the scoped npm package **`@bindothorpe/tuiboard`** (renamed from `tuiboard-tui`; unpacked names were taken) and installs the `tuiboard` command via `bin/tuiboard.js`.
 - `src/cli.ts` dispatches: no args → TUI; `mcp-bridge` → stdio bridge; `mcp install [-s user|project|local] [--print]` → registers with Claude Code (default user scope, idempotent remove-then-add); `mcp print` → JSON config for any MCP host; `--version` / `--help`.
-- `bridgeSpec()` prefers the globally installed `tuiboard` command and falls back to `npx -y tuiboard-tui mcp-bridge` when invoked via npx or without a global install. Ephemeral npx/pnpm bin paths are ignored.
+- `bridgeSpec()` prefers the globally installed `tuiboard` command and falls back to `npx -y @bindothorpe/tuiboard mcp-bridge` when invoked via npx or without a global install. Ephemeral npx/pnpm bin paths are ignored.
 - The repo-root `.mcp.json` was removed: project scope overrides user scope and would force a per-repo approval prompt. User-scope registration (`tuiboard mcp install`) makes every Claude Code session in every project connect without per-repo config; docs/README updated accordingly.
-- Local artifact test: `npm pack` → `npm install -g tuiboard-tui-0.1.0.tgz` → launched the installed `tuiboard` under a pty, connected an MCP client via the installed `tuiboard mcp-bridge`, and listed all 15 tools / boards end-to-end.
+- Local artifact test: `npm pack` → `npm install -g <tarball>` → launched the installed `tuiboard` under a pty, connected an MCP client via the installed `tuiboard mcp-bridge`, and listed all 15 tools / boards end-to-end.

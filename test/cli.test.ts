@@ -95,7 +95,7 @@ describe("tuiboard CLI", () => {
       expect(server.args).toEqual(["mcp-bridge"]);
     } else {
       expect(server.command).toBe("npx");
-      expect(server.args).toEqual(["-y", "tuiboard-tui", "mcp-bridge"]);
+      expect(server.args).toEqual(["-y", "@bindothorpe/tuiboard", "mcp-bridge"]);
     }
   });
 
@@ -129,7 +129,7 @@ describe("tuiboard CLI", () => {
     const lines = (await readFile(logPath, "utf8")).trim().split("\n");
     expect(lines).toHaveLength(2);
     expect(lines[0]).toBe("mcp remove --scope user tuiboard");
-    expect(lines[1]).toBe("mcp add --scope user tuiboard -- npx -y tuiboard-tui mcp-bridge");
+    expect(lines[1]).toBe("mcp add --scope user tuiboard -- npx -y @bindothorpe/tuiboard mcp-bridge");
   });
 
   test("mcp install explains manual setup when claude CLI is missing", async () => {

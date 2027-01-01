@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "my-opentui-project",
+      "name": "@bindothorpe/tuiboard",
       "dependencies": {
         "@modelcontextprotocol/server": "^2.6.0",
         "@opentui/core": "^0.9.19",
