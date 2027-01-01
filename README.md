@@ -35,7 +35,22 @@ Built with [OpenTUI](https://opentui.com), React 19, and Bun.
 - A terminal with mouse reporting (most modern terminals)
 - Images use Kitty graphics, Sixel, or OpenTUI's Unicode block fallback automatically
 
-## Run
+## Install
+
+```bash
+npm install -g tuiboard-tui     # or: bun install -g tuiboard-tui
+tuiboard
+```
+
+No global install needed:
+
+```bash
+npx -y tuiboard-tui
+```
+
+The npm package is named `tuiboard-tui` (the `tuiboard` package name was already taken) and installs the `tuiboard` command. Bun 1.3.14+ must be on your PATH — the launcher runs with Bun.
+
+## Run from source
 
 ```bash
 bun install
@@ -217,20 +232,28 @@ The menu filters by title, description, id, and keywords, and supports more than
 
 The running TUI hosts an embedded [Model Context Protocol](https://modelcontextprotocol.io) server on a loopback port so an external agent can inspect and edit the live board. The TUI process stays the single writer: every agent mutation goes through the same action/history/autosave path as keyboard and mouse edits.
 
-### Connect an agent (zero manual config)
+### Connect any Claude session (one-time setup)
 
-Start the TUI, then start your agent in this repo:
+Install the CLI globally, then register the MCP server once for your user:
 
 ```bash
-bun start     # terminal 1: TUI writes <data dir>/mcp-runtime.json
-claude        # terminal 2 (repo root): picks up the committed .mcp.json
+tuiboard mcp install
 ```
 
-- `.mcp.json` registers a stdio bridge (`src/mcp/bridge.ts`) that auto-discovers the running TUI from `mcp-runtime.json`; no ports or tokens to copy. If the TUI restarts on a new port/token, the bridge re-reads the runtime file automatically.
-- Claude Code shows a one-time "approve project MCP server" prompt on first launch (client-side security gate).
-- If the TUI is not running, tools return a clear `TUIBoard TUI is not running` error.
-- For agent sessions outside this repo, register the same stdio command once at user scope, for example:
-  `claude mcp add --scope user tuiboard -- bun run /abs/path/to/tuiboard/src/mcp/bridge.ts`
+This runs `claude mcp add --scope user tuiboard -- tuiboard mcp-bridge` (or registers `npx -y tuiboard-tui mcp-bridge` if `tuiboard` is not on PATH), making the server available to **every Claude Code session in every project**. Re-running the command replaces the existing entry, so it is safe to repeat.
+
+Then use it from any directory:
+
+```bash
+tuiboard    # terminal 1: start the TUI (writes <data dir>/mcp-runtime.json)
+claude      # terminal 2: any directory; /mcp shows tuiboard connected
+```
+
+How it works:
+- The registered stdio bridge auto-discovers the running TUI from `mcp-runtime.json`; no ports or tokens to configure. If the TUI restarts on a new port/token, the bridge re-reads the runtime file automatically.
+- Start the TUI first. If it is not running, tool calls return a clear `TUIBoard TUI is not running` error; start `tuiboard` and reconnect (`/mcp`).
+- Other MCP hosts (Claude Desktop, etc.): `tuiboard mcp print` outputs the JSON config snippet.
+- Other install scopes: `tuiboard mcp install --scope project` (or `local`); `tuiboard mcp install --print` shows the command without running it.
 - Supported protocol revision: **MCP `2026-07-28`** (stateless; no legacy `initialize` handshake). Current Claude Code and v2 SDK clients are supported; older clients fail with an unsupported-protocol-version error.
 
 ### Agent edits in the TUI
@@ -272,7 +295,10 @@ Agents can open `subscriptions/listen` for any of these URIs (and `resourcesList
 ## Project layout
 
 ```text
+bin/
+  tuiboard.js                npm bin launcher (`#!/usr/bin/env bun`)
 src/
+  cli.ts                     CLI: TUI start, mcp-bridge, mcp install/print
   index.tsx                  entry: renderer config (no built-in Ctrl+C exit)
   App.tsx                    state, autosave, keyboard routing, overlays, MCP backend adapter
   paths.ts                   data directory resolution (shared with the MCP bridge)
@@ -321,7 +347,7 @@ test/
   mcp-http.test.ts           HTTP server auth, client SDK CRUD, resources, subscriptions
   mcp-bridge.test.ts         stdio bridge proxy, SSE streaming, restart recovery, not-running error
   mcp-app.test.tsx           App + MCP end-to-end (live edits, toast, history icon, undo, session)
-.mcp.json                    project-scoped MCP host config (stdio bridge)
+  cli.test.ts                CLI dispatch, mcp print/install, fake-claude registration, mcp-bridge command
 docs/mcp-plan.md             MCP integration design and implementation plan
 ```
 

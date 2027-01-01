@@ -1,9 +1,18 @@
 {
-  "name": "tuiboard",
+  "name": "tuiboard-tui",
   "version": "0.1.0",
   "description": "TUIBoard — a local Trello-style task board TUI built with OpenTUI",
   "module": "src/index.tsx",
   "type": "module",
+  "bin": {
+    "tuiboard": "./bin/tuiboard.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md"
+  ],
   "scripts": {
     "dev": "bun run --watch src/index.tsx",
     "start": "bun run src/index.tsx",
@@ -11,11 +20,29 @@
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
-  "devDependencies": {
-    "@modelcontextprotocol/client": "^2.6.0",
-    "@types/bun": "1.4.4",
-    "@types/react": "^19.3.4",
-    "typescript": "^5.9.3"
+  "keywords": [
+    "tui",
+    "taskboard",
+    "kanban",
+    "tasks",
+    "opentui",
+    "bun",
+    "mcp",
+    "claude"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bindothorpe/TUIBoard.git"
+  },
+  "homepage": "https://github.com/bindothorpe/TUIBoard#readme",
+  "bugs": {
+    "url": "https://github.com/bindothorpe/TUIBoard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "bun": ">=1.3.14"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
@@ -25,7 +52,10 @@
     "react": "^19.3.1",
     "zod": "^4.6.7"
   },
-  "engines": {
-    "bun": ">=1.3.14"
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/bun": "1.4.4",
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
   }
 }
